@@ -1,0 +1,256 @@
+<!doctype html>
+
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ConnectHub</title>
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        font-family: sans-serif;
+        max-width: 520px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1a1a1a;
+      }
+
+      h1 { margin-bottom: 1.5rem; }
+      h2 { font-size: 1rem; margin: 0 0 0.75rem; color: #444; }
+
+      .painel {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1.25rem;
+        background: #fafafa;
+      }
+
+      .campo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin-bottom: 0.6rem;
+      }
+
+      label { font-size: 0.8rem; color: #555; }
+
+      input[type="text"],
+      input[type="number"],
+      select {
+        padding: 0.4rem 0.6rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        width: 100%;
+      }
+
+      .linha {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .linha input { flex: 1; }
+
+      .checkbox-linha {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        margin-bottom: 0.6rem;
+      }
+
+      button {
+        padding: 0.4rem 0.9rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .btn-primario  { background: #2563eb; color: #fff; }
+      .btn-perigo    { background: #dc2626; color: #fff; }
+      .btn-secundario { background: #e5e7eb; color: #374151; }
+
+      #resultado-busca {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 0.6rem 0.8rem;
+        display: none;
+      }
+
+      #mensagem-erro {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+        border-radius: 6px;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        display: none;
+      }
+
+      #lista {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      #lista li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .info { display: flex; flex-direction: column; }
+      .categoria { font-size: 0.75rem; color: #888; }
+
+      .acoes-contato { display: flex; align-items: center; gap: 0.4rem; }
+
+      .estrela {
+        font-size: 1.4rem;
+        cursor: pointer;
+        background: none;
+        border: none;
+        line-height: 1;
+        padding: 0;
+      }
+
+      .estrela.favoritado { color: gold; }
+      .estrela.favoritado::before { content: "★"; }
+      .estrela:not(.favoritado) { color: #ccc; }
+      .estrela:not(.favoritado)::before { content: "☆"; }
+
+      .btn-remover-inline {
+        font-size: 0.75rem;
+        background: none;
+        border: 1px solid #fca5a5;
+        color: #dc2626;
+        border-radius: 4px;
+        padding: 0.15rem 0.4rem;
+        cursor: pointer;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>ConnectHub</h1>
+
+    <div id="mensagem-erro"></div>
+
+    <div class="painel">
+      <h2>Novo contato</h2>
+      <form id="form-criar">
+        <div class="campo">
+          <label for="criar-nome">Nome *</label>
+          <input id="criar-nome" type="text" placeholder="Nome completo" required />
+        </div>
+        <div class="campo">
+          <label for="criar-telefone">Telefone *</label>
+          <input id="criar-telefone" type="text" placeholder="11999990000" required />
+        </div>
+        <div class="campo">
+          <label for="criar-email">E-mail (opcional)</label>
+          <input id="criar-email" type="text" placeholder="email@exemplo.com" />
+        </div>
+        <div class="campo">
+          <label for="criar-categoria">Categoria *</label>
+          <select id="criar-categoria">
+            <option value="amigo">Amigo</option>
+            <option value="trabalho">Trabalho</option>
+            <option value="familia">Familia</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <div class="checkbox-linha">
+          <input id="criar-favoritado" type="checkbox" />
+          <label for="criar-favoritado">Marcar como favorito</label>
+        </div>
+        <button type="submit" class="btn-primario">Adicionar contato</button>
+      </form>
+    </div>
+
+    <div class="painel">
+      <h2>Buscar por ID</h2>
+      <div class="linha">
+        <input id="busca-id" type="number" min="1" placeholder="ID do contato" />
+        <button id="btn-buscar" class="btn-secundario">Buscar</button>
+      </div>
+      <div id="resultado-busca"></div>
+    </div>
+
+    <div class="painel">
+      <h2>Atualizar contato (parcial)</h2>
+      <form id="form-atualizar">
+        <div class="campo">
+          <label for="atualizar-id">ID do contato *</label>
+          <input id="atualizar-id" type="number" min="1" placeholder="ID" required />
+        </div>
+        <div class="campo">
+          <label for="atualizar-nome">Novo nome</label>
+          <input id="atualizar-nome" type="text" placeholder="Deixe vazio para manter" />
+        </div>
+        <div class="campo">
+          <label for="atualizar-telefone">Novo telefone</label>
+          <input id="atualizar-telefone" type="text" placeholder="Deixe vazio para manter" />
+        </div>
+        <div class="campo">
+          <label for="atualizar-email">Novo e-mail</label>
+          <input id="atualizar-email" type="text" placeholder="Deixe vazio para manter" />
+        </div>
+        <div class="campo">
+          <label for="atualizar-categoria">Nova categoria</label>
+          <select id="atualizar-categoria">
+            <option value="">— manter atual —</option>
+            <option value="amigo">Amigo</option>
+            <option value="trabalho">Trabalho</option>
+            <option value="familia">Familia</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primario">Salvar alteracoes</button>
+      </form>
+    </div>
+
+    <div class="painel">
+      <h2>Remover contato</h2>
+      <div class="linha">
+        <input id="remover-id" type="number" min="1" placeholder="ID do contato" />
+        <button id="btn-remover" class="btn-perigo">Remover</button>
+      </div>
+    </div>
+
+    <div class="painel">
+      <h2>Contatos cadastrados</h2>
+      <ul id="lista"></ul>
+    </div>
+
+    <div class="painel">
+      <h2>Exportar campo</h2>
+      <div class="campo">
+        <label for="campo-exportar">Campo a exibir</label>
+        <select id="campo-exportar">
+          <option value="nome">nome</option>
+          <option value="telefone" selected>telefone</option>
+          <option value="email">email</option>
+          <option value="categoria">categoria</option>
+          <option value="favoritado">favoritado</option>
+          <option value="id">id</option>
+        </select>
+      </div>
+      <div id="tabela-exportacao"></div>
+    </div>
+
+    <script src="contatos.js"></script>
+  </body>
+</html>
