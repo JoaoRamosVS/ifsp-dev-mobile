@@ -1,0 +1,71 @@
+.pokedex-container {
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+  margin: auto; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pokedex-title {
+  font-size: 32px;
+  margin-bottom: 24px;
+  color: var(--text-h);
+}
+
+.pokedex-input {
+  padding: 14px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background-color: var(--code-bg);
+  color: var(--text-h);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.pokedex-input:focus {
+  border-color: var(--accent);
+}
+
+.pokedex-button {
+  padding: 14px 16px;
+  width: 100%;
+  background-color: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: opacity 0.3s ease, transform 0.1s ease;
+}
+
+.pokedex-button:hover {
+  opacity: 0.9;
+}
+
+.pokedex-button:active {
+  transform: scale(0.98); 
+}
+
+.pokedex-loading {
+  margin-top: 24px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.pokedex-error {
+  margin-top: 24px;
+  color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 77, 79, 0.3);
+}
